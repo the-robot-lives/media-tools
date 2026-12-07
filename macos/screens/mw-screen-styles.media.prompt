@@ -1,4 +1,4 @@
-# Media Workbench v2 — screen comp S1: Styles three-pane, Palette facet (conventional, macOS light appearance)
+# Media Workbench v2 — screen comp S1: Styles three-pane, Palette facet (Darkroom treatment, per docs/design/darkroom-tokens.md)
 schema: "0.4"
 id: mw-screen-styles
 type: image
@@ -7,25 +7,26 @@ model: gemini-3.1-flash-image
 quality: high
 prompt:
   text: |
-    A straight-on screenshot of a macOS 14 Sonoma app window, light system appearance, SF Pro type, traffic lights, unified toolbar titled "Styles". The app is a media-generation workbench; this screen edits the layered house style that both instructs the image generator and grades its output.
+    A straight-on screenshot of a macOS 14 app window in a dark "darkroom" appearance: near-black warm-neutral canvas #0A0A0B behind everything, panels #141415, elevated surfaces #1C1C1F, primary text warm white #E8E6E3, secondary text muted grey #8A8785, hairline borders rgba(255,255,255,0.08), and a single warm brass accent #C9A227 used only for selection, focus and the primary action. SF Pro type, traffic lights, dark glass unified toolbar titled "Styles". Depth: cards and panes float on layered drop shadows (tight 2px contact shadow plus soft 8-16px ambient shadow) with a faint 1px lighter highlight inside their top edge; section captions are small muted letter-spaced labels. The app is a media-generation workbench; this screen edits the layered house style that both instructs the image generator and grades its output.
 
-    Far left: the translucent source-list sidebar: "Requests 3", "Library", "Runs 2", "Styles" (selected), divider, "Settings".
+    Far left: the translucent dark-glass source-list sidebar: "Requests 3", "Library", "Runs 2", "Styles" (selected — subtle brass-tinted row with a 2pt brass left edge), divider, "Settings".
 
-    Pane 1, "Layers": a vertical stack of four rows top to bottom joined by a thin line, each with a small toggle switch: "House" (caption "global"), "Project · codefre.sh" (caption "inherits House", a small dot showing unsaved), "Collection · landing" (caption "inherits Project"), "Prompt · pricing-hero". "Project" is selected.
+    Pane 1, "Layers": a vertical stack of four rows top to bottom joined by thin hairlines, each with a small dark toggle switch: "House" (caption "global"), "Project · codefre.sh" (caption "inherits House", a small dot showing unsaved), "Collection · landing" (caption "inherits Project"), "Prompt · pricing-hero". "Project" is selected — subtle brass-tinted row with a brass left edge.
 
     Pane 2, "Facets": a plain list: "Palette" (selected), "Typography", "Copy voice", "Element construction", "Imagery rules", "Rubric", "Snippets".
 
     Pane 3, the Palette editor (widest pane):
-    - A row of five large colour swatches, each with a role label and hex below: "canvas #0F1115", "ink #F2F0EB", "accent #FF6B4A", "teal #2EC4B6", "muted #6B7280".
-    - A compact table titled "Contrast pairs" with small sample text chips and ratios: "ink / canvas 16.6:1 AAA", "teal / canvas 8.7:1 AAA", "accent / canvas 6.7:1 AA", "muted / canvas 3.9:1 Large only" (orange), "ink / accent 2.5:1 Fail" (red).
-    - Two rows of small flag chips: "Must use: accent" and "Avoid: purple gradient".
-    - A quiet footer line: "Compiles to 3 rubric criteria".
+    - A row of five large colour swatches, each resting on a small elevated tile with a hairline edge and a soft shadow, each with a role label and hex below: "canvas #0F1115", "ink #F2F0EB", "accent #FF6B4A", "teal #2EC4B6", "muted #6B7280".
+    - A compact table titled "Contrast pairs" with hairline row rules, small sample text chips and ratios: "ink / canvas 16.6:1 AAA" (AAA in green #4ADE80), "teal / canvas 8.7:1 AAA", "accent / canvas 6.7:1 AA", "muted / canvas 3.9:1 Large only" ("Large only" in amber #FBBF24), "ink / accent 2.5:1 Fail" ("Fail" in red #F87171).
+    - Two rows of small dark rounded flag chips with hairline edges: "Must use: accent" and "Avoid: purple gradient".
+    - A quiet engraved footer line in muted grey: "Compiles to 3 rubric criteria".
 
-    Native, tidy, left-aligned, one blue primary "Save" in the toolbar. Short legible labels and numbers only.
+    Native, tidy, left-aligned, one brass #C9A227 primary "Save" in the toolbar with a near-black label. Short legible labels and numbers only.
   negative: >
     garbled text, lorem ipsum, watermark, mobile frame, browser chrome, Windows UI,
-    perspective tilt, synthesizer/audio-hardware look, CAD tool, manuscript editor,
-    dark mode, colour wheel, gradient, Photoshop-style tool palette, emoji icons
+    perspective tilt, synthesizer, audio hardware, rack unit, knobs, screws, brushed metal, VU meter,
+    CAD tool, manuscript editor, colour wheel, gradient, Photoshop-style tool palette, emoji icons,
+    flat design, plain white background, light mode, generic macOS default styling, borderless flat cards
   style: "UI design screen comp, straight-on screenshot framing, no perspective, no camera tilt, crisp pixel-sharp interface"
 output:
   formats:
@@ -43,11 +44,13 @@ eval:
       description: "reads as a media-generation request/review/grading tool, specifically editing a layered brand style (house to prompt) that feeds image generation and grading"
     follows_spec:
       weight: 0.35
-      description: "shows (1) three panes: layer stack / facet list / facet editor; (2) a layer stack ordered House > Project > Collection > Prompt with enable toggles and inherits captions; (3) a palette editor with role-labelled swatches; (4) a contrast-pair table with WCAG ratios including at least one failing pair"
+      description: "shows (1) three panes: layer stack / facet list / facet editor; (2) a layer stack ordered House > Project > Collection > Prompt with enable toggles and inherits captions; (3) a palette editor with role-labelled swatches; (4) a contrast-pair table with WCAG ratios including at least one failing pair; (5) the Darkroom dark treatment — canvas #0A0A0B, panels #141415, brass primary button — with visible layered drop shadows and inner top-edge highlights on tiles and cards"
     macos_native:
       weight: 0.25
-      description: "reads as a native macOS 14 light-appearance window with source list, split panes, SF type and system switches"
+      description: "reads as a native macOS 14 dark-appearance window with dark-glass source list, split panes, SF type and system switches restyled dark"
   reject_if:
     - depicts a different product category (paint app, CAD tool, manuscript editor, audio hardware, web page)
     - primary labels (Layers, Palette, contrast ratios) are unreadable or garbled
-tags: [screen-comp, macos, media-workbench, v2]
+    - renders in light appearance
+    - flat, shadowless panels — the swatch tiles and panes show no drop shadows or top-edge highlights
+tags: [screen-comp, macos, media-workbench, v2, darkroom]

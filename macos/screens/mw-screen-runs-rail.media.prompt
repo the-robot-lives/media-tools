@@ -1,4 +1,4 @@
-# Media Workbench v2 — screen comp: Runs with live run-queue rail (conventional list + Instrument-Deck-derived rail, macOS light appearance)
+# Media Workbench v2 — screen comp: Runs with live run-queue rail (Darkroom treatment, per docs/design/darkroom-tokens.md; Instrument-Deck-derived rail)
 # Note: the rail borrows Instrument Deck's *queue rail idea only*. The prompt deliberately avoids
 # "instrument", "deck", "console" and "studio" wording — in v1 that vocabulary hijacked the render into a synthesiser.
 schema: "0.4"
@@ -9,11 +9,11 @@ model: gemini-3.1-flash-image
 quality: high
 prompt:
   text: |
-    A straight-on screenshot of a macOS 14 Sonoma app window, light system appearance, SF Pro type, traffic lights, unified toolbar titled "Runs" with a segmented filter "All | Running | Failed" and a search field. The app is a media-generation workbench; this screen lists generation runs and shows the live job queue.
+    A straight-on screenshot of a macOS 14 app window in a dark "darkroom" appearance: near-black warm-neutral canvas #0A0A0B behind everything, panels #141415, elevated surfaces #1C1C1F, primary text warm white #E8E6E3, secondary text muted grey #8A8785, hairline borders rgba(255,255,255,0.08), and a single warm brass accent #C9A227 used only for selection and focus. SF Pro type, SF Mono for numbers, traffic lights, dark glass unified toolbar titled "Runs" with a dark segmented filter "All | Running | Failed" and a recessed search field. Depth: the queue rail's job rows are small floating cards with layered drop shadows and faint 1px inner top-edge highlights; the table sits on hairline rules. The app is a media-generation workbench; this screen lists generation runs and shows the live job queue.
 
-    Left: the translucent source-list sidebar: "Requests 3", "Library", "Runs" (selected) with a small blue badge "2", "Styles", divider, "Settings".
+    Left: the translucent dark-glass source-list sidebar: "Requests 3", "Library", "Runs" (selected — subtle brass-tinted row with a 2pt brass left edge) with a small badge "2", "Styles", divider, "Settings".
 
-    Centre: a native table of past runs with small image thumbnails at row start. Columns: "Run", "Provider", "Attempts", "Grade", "When". Rows:
+    Centre: a native table of past runs on the dark panel with small image thumbnails at row start. Columns: "Run", "Provider", "Attempts", "Grade", "When". Rows:
     "pricing-hero · gemini-3.1-flash-image · 3/4 · 84 · now";
     "og-card · grok-2-image · 2/2 · 91 · 4m";
     "changelog-banner · qwen-image · 1/1 · 58 · 1h" (grade in a small red pill);
@@ -21,18 +21,19 @@ prompt:
     "team-photo-bg · qwen-image · 0/2 · failed · 3h" (small red "failed" pill).
     Grades sit in small pills, green when passed, red when failed, grey when ungraded. One row also shows a tiny override glyph next to its grade.
 
-    Right: a narrow vertical queue rail (about 300pt) titled "Queue", plain white rows separated by hairlines. Each job row: run name, provider, a thin horizontal progress bar, elapsed time, and a small circular "×" cancel button:
+    Right: a narrow vertical queue rail (about 300pt) titled "Queue" on an elevated #1C1C1F panel; its job rows are recessed dark cards #141415 separated by hairlines, each floating on a subtle layered shadow. Each job row: run name, provider, a thin horizontal progress bar (neutral warm-grey fill on a darker track — no colour), elapsed time, and a small circular "×" cancel button:
     "pricing-hero · gemini · attempt 4/4 · 62% · 0:48";
     "og-card ×2 · grok · 1/2 · 20% · 0:12";
     "hero-alt · qwen-image · queued".
     At the rail bottom a muted caption "Keeps running if window closes" and a small hint "⌘. cancel".
 
-    Plain, native list UI with live progress. Short legible labels and numbers only.
+    Plain, native dark list UI with live progress. Short legible labels and numbers only.
   negative: >
     garbled text, lorem ipsum, watermark, mobile frame, browser chrome, Windows UI,
-    perspective tilt, synthesizer/audio-hardware look, CAD tool, manuscript editor,
-    knobs, faders, sliders, VU meters, waveform, mixing console, LED displays, rack hardware,
-    dark mode, terminal window, emoji icons
+    perspective tilt, synthesizer, audio hardware, rack unit, knobs, faders, sliders, VU meters, waveform,
+    mixing console, LED displays, rack hardware, screws, brushed metal, CAD tool, manuscript editor,
+    terminal window, emoji icons, flat design, plain white background, light mode,
+    generic macOS default styling, borderless flat cards
   style: "UI design screen comp, straight-on screenshot framing, no perspective, no camera tilt, crisp pixel-sharp interface"
 output:
   formats:
@@ -50,11 +51,13 @@ eval:
       description: "reads as a media-generation request/review/grading tool, specifically a history of generation runs with a live queue of in-flight image generations"
     follows_spec:
       weight: 0.35
-      description: "shows (1) a runs table with provider/model, attempts and gate-coloured grade pills; (2) a right-hand queue rail with per-job progress bars, elapsed time and cancel; (3) a queued job alongside running ones; (4) the source-list sidebar with Runs selected and a running-count badge"
+      description: "shows (1) a runs table with provider/model, attempts and gate-coloured grade pills; (2) a right-hand queue rail with per-job progress bars, elapsed time and cancel; (3) a queued job alongside running ones; (4) the source-list sidebar with Runs selected and a running-count badge; (5) the Darkroom dark treatment — canvas #0A0A0B, elevated rail panel #1C1C1F, recessed job cards — with visible layered drop shadows and inner top-edge highlights on the job cards"
     macos_native:
       weight: 0.25
-      description: "reads as a native macOS 14 light-appearance window with source list, table, toolbar filter and search"
+      description: "reads as a native macOS 14 dark-appearance window with dark-glass source list, table, toolbar filter and search"
   reject_if:
     - depicts a different product category (audio workstation, synthesiser, CAD tool, manuscript editor, web page)
     - primary labels (Queue, run names, percentages) are unreadable or garbled
-tags: [screen-comp, macos, media-workbench, v2]
+    - renders in light appearance
+    - flat, shadowless panels — the queue-rail job cards show no drop shadows or top-edge highlights
+tags: [screen-comp, macos, media-workbench, v2, darkroom]
