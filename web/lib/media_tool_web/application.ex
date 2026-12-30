@@ -8,7 +8,7 @@ defmodule MediaToolWeb.Application do
     # is unset/empty. Done here because the app env is loaded by start time —
     # during runtime.exs evaluation the application environment is not yet
     # applied, so config reads there return nil.
-    unless System.get_env("SECRET_KEY_BASE") in [nil, ""] do
+    if System.get_env("SECRET_KEY_BASE") in [nil, ""] do
       secret = (Application.get_env(:media_tool_web, MediaToolWeb.Endpoint) || [])[:secret_key_base]
       if is_binary(secret) and secret != "", do: System.put_env("SECRET_KEY_BASE", secret)
     end
