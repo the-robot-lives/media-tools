@@ -1,4 +1,4 @@
-# Media Workbench v2 — screen comp S2+S3: Settings → Accounts and Settings → Judges (conventional, macOS light appearance)
+# Media Workbench v2 — screen comp S2+S3: Settings → Accounts and Settings → Judges (Darkroom treatment, per docs/design/darkroom-tokens.md)
 # Two Settings windows side by side on one comp board: a single settings window can only show one tab,
 # and the brief needs both the Accounts rows and the Judges test result in one image.
 schema: "0.4"
@@ -9,27 +9,28 @@ model: gemini-3.1-flash-image
 quality: high
 prompt:
   text: |
-    A straight-on screenshot of two macOS 14 Sonoma Settings windows side by side on a plain light grey desktop, light system appearance, SF Pro type, each with traffic lights and a toolbar of icon tabs labelled "Keys", "Preferences", "Judges", "Accounts". The app is a media-generation workbench; these settings connect online accounts and the automated grading judge.
+    A straight-on screenshot of two macOS 14 Settings windows side by side on a deep darkroom desktop #0A0A0B with a soft warm vignette, dark appearance, SF Pro type. Each window floats on a deep layered drop shadow (tight contact shadow plus 40px ambient falloff) with a hairline edge and a faint 1px lighter highlight inside its top edge; each has traffic lights and a dark glass toolbar of icon tabs labelled "Keys", "Preferences", "Judges", "Accounts". Form groups rest on elevated #1C1C1F surfaces; fields are recessed #101012 wells with hairline borders; group captions are small muted letter-spaced labels. No blue chrome accent — the only saturated brand colour is warm brass #C9A227. The app is a media-generation workbench; these settings connect online accounts and the automated grading judge.
 
     Left window, "Accounts" tab selected. A grouped form with two rows, each with a service icon, name, status and a button:
-    - "therobot.is" · green dot "Connected" · caption "memory:read memory:write" · "Last sync 2m ago" · secondary button "Disconnect".
-    - "evalonomi.com" · grey dot "Not connected" · caption "Eval runs, traces, style layers" · blue button "Connect…".
-    Below, a group "This workspace" with a pop-up "Send runs to: My account".
+    - "therobot.is" · green dot "Connected" · caption "memory:read memory:write" · "Last sync 2m ago" · secondary tactile dark button "Disconnect".
+    - "evalonomi.com" · grey dot "Not connected" · caption "Eval runs, traces, style layers" · brass #C9A227 button "Connect…" with a near-black label.
+    Below, a group "This workspace" with a dark pop-up "Send runs to: My account".
     A muted footnote: "Disconnecting never deletes remote data."
 
     Right window, "Judges" tab selected. A grouped form:
-    - "Backend": segmented control "Alibaba | Jev", Alibaba selected.
-    - "Model": pop-up "decision-model-preview".
+    - "Backend": dark segmented control "Alibaba | Jev", Alibaba selected.
+    - "Model": dark pop-up "decision-model-preview".
     - "Key": "Keychain" with a small green check.
-    - "Base URL": a filled text field showing "workspace URL" with a green check.
-    - "Agreement mode": a switch, off.
-    - A "Test" button, and beside it a small result panel: green check "Pass", "412 ms", "Answer 7 / 10", "p 0.64".
+    - "Base URL": a recessed filled text field showing "workspace URL" with a green check.
+    - "Agreement mode": a dark switch, off.
+    - A tactile dark "Test" button, and beside it a small recessed result panel: green check "Pass", "412 ms", "Answer 7 / 10", "p 0.64".
 
-    Tidy native settings forms, labels left, controls right, generous spacing. Short legible labels and numbers only.
+    Tidy native dark settings forms, labels left, controls right, generous spacing. Short legible labels and numbers only.
   negative: >
     garbled text, lorem ipsum, watermark, mobile frame, browser chrome, Windows UI,
-    perspective tilt, synthesizer/audio-hardware look, CAD tool, manuscript editor,
-    dark mode, login web page, password dots, API key strings, personal names, email addresses, emoji icons
+    perspective tilt, synthesizer, audio hardware, rack unit, knobs, screws, brushed metal, VU meter,
+    CAD tool, manuscript editor, login web page, password dots, API key strings, personal names, email addresses, emoji icons,
+    flat design, plain white background, light mode, generic macOS default styling, borderless flat cards
   style: "UI design screen comp, straight-on screenshot framing, no perspective, no camera tilt, crisp pixel-sharp interface"
 output:
   formats:
@@ -47,11 +48,13 @@ eval:
       description: "reads as a media-generation request/review/grading tool, specifically its settings for connected accounts (memory and eval services) and the automated grading judge"
     follows_spec:
       weight: 0.35
-      description: "shows (1) an Accounts row for therobot.is marked Connected with scopes and Disconnect; (2) an Accounts row for evalonomi.com with a Connect button; (3) a Judges tab with Alibaba backend and decision-model-preview model; (4) a Test result showing pass, latency and an answer"
+      description: "shows (1) an Accounts row for therobot.is marked Connected with scopes and Disconnect; (2) an Accounts row for evalonomi.com with a brass Connect button; (3) a Judges tab with Alibaba backend and decision-model-preview model; (4) a Test result showing pass, latency and an answer; (5) the Darkroom dark treatment — canvas desktop #0A0A0B, elevated windows with deep layered shadows, brass primary action"
     macos_native:
       weight: 0.25
-      description: "reads as native macOS 14 Settings windows with icon toolbar tabs, grouped forms, switches and pop-up buttons"
+      description: "reads as native macOS 14 Settings windows in dark appearance with icon toolbar tabs, grouped forms, switches and pop-up buttons restyled dark"
   reject_if:
     - depicts a different product category (web login page, CAD tool, manuscript editor, audio hardware)
     - primary labels (therobot.is, evalonomi.com, Connect, decision-model-preview, Test) are unreadable or garbled
-tags: [screen-comp, macos, media-workbench, v2]
+    - renders in light appearance
+    - flat, shadowless panels — the two windows show no deep drop shadows or top-edge highlights
+tags: [screen-comp, macos, media-workbench, v2, darkroom]
