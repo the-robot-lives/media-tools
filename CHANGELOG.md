@@ -18,6 +18,7 @@ are tagged on the original standalone-repo lineage preserved by the subtree squa
   `eval:` block or the asset-type default. (#48) (2026-11-11, on develop)
 
 ### Changed
+- INFRAS-074 security dependency update (hologram 0.10.1 -> 0.13.6): web constraint bumped to `~> 0.13.5`, lock refreshed; no application code changes required. (#54)
 - CI fast-test-lane: PR/develop `rust-test` runs plain `cargo test --locked` — no coverage
   instrumentation (llvm-tools-preview + cargo-llvm-cov setup dropped from the job); the
   line-coverage gate (`cargo llvm-cov --fail-under-lines 25`) moved to `nightly.yml` as a
