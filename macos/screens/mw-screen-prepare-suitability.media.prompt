@@ -1,4 +1,4 @@
-# Media Workbench v2 — screen comp R2: Prepare (drafted-prompt diff) + Suitability card (conventional document, macOS light appearance)
+# Media Workbench v2 — screen comp R2: Prepare (drafted-prompt diff) + Suitability card (Darkroom treatment, per docs/design/darkroom-tokens.md)
 schema: "0.4"
 id: mw-screen-prepare-suitability
 type: image
@@ -7,26 +7,32 @@ model: gemini-3.1-flash-image
 quality: high
 prompt:
   text: |
-    A straight-on screenshot of a macOS 14 Sonoma app window, light system appearance, SF Pro type, traffic lights, unified toolbar titled "pricing-hero" with a small subtitle "Request R-014". The app is a media-generation workbench; this screen reviews an AI-drafted prompt before any money is spent generating.
+    A straight-on screenshot of a macOS 14 app window in a dark "darkroom" appearance: near-black canvas #0A0A0B, panels #141415, elevated surfaces #1C1C1F, recessed wells #101012, primary text #E8E6E3, secondary text #8A8785, hairline borders, a single warm brass accent #C9A227 for selection and the primary action only. SF Pro type, SF Mono for the diff. Traffic lights, dark glass toolbar titled "pricing-hero" with subtitle "Request R-014". Depth: raised cards float on layered drop shadows with a faint 1px inner top-edge highlight; the diff sits in a recessed inner-shadowed well. The app is a media-generation workbench; this screen reviews an AI-drafted prompt before any money is spent generating.
 
-    Left: the translucent source-list sidebar: "Requests 3" (selected), "Library", "Runs 2", "Styles", divider, "Settings".
+    Left: translucent dark-glass source-list sidebar: "Requests 3" (selected, brass tint, 2pt brass left edge), "Library", "Runs 2", "Styles", divider, "Settings".
 
-    Centre (about 55% width): a readable document pane showing a short YAML file in SF Mono as a diff with exactly seven numbered lines, gutter numbers 1 to 7 in order. Lines 1, 2, 3, 4 and 7 are additions: pale green background with a "+" in the gutter, reading exactly "+type: image", "+service: gemini", "+width: 2560", "+height: 1600", "+palette: house". Line 5 is pale red with a "−" in the gutter: "−quality: draft". Line 6 is pale green with a "+": "+quality: high". Nothing else in the pane — no ellipsis line, no line of dots, no trailing rows. A thin bar above the diff with three buttons: "Accept", "Accept partial", "Reject".
+    Centre (about 55% width): a document pane whose code sits in a recessed #101012 well, showing a short YAML file in SF Mono as a diff with exactly seven numbered lines, gutter numbers 1 to 7 in order. Lines 1, 2, 3, 4 and 7 are additions: dark green-tinted fill, light green text #4ADE80, "+" in the gutter, reading exactly "+type: image", "+service: gemini", "+width: 2560", "+height: 1600", "+palette: house". Line 5 is a dark red-tinted fill, red text #F87171, "−" in the gutter: "−quality: draft". Line 6 is dark green-tinted with a "+": "+quality: high". Nothing else in the pane — no ellipsis line, no line of dots, no trailing rows. A thin bar above the diff with three small tactile dark buttons: "Accept", "Accept partial", "Reject".
 
-    Right (about 30% width): one white rounded card titled "Suitability", with a small chip "alibaba · decision-model-preview".
+    Right (about 30% width): one elevated #1C1C1F rounded card titled "Suitability" on a layered drop shadow with inner top highlight and hairline edge, with a small chip "alibaba · decision-model-preview".
     - Large bold text "Needs revision" with "52%" at right.
-    - Directly under it, one horizontal element divided into four adjoining coloured segments of unequal widths, the widest one orange, each segment carrying exactly its own text: "ready 31", "needs-revision 52", "wrong-type 11", "mismatch 6". All four segments fit inside the card with a small margin — nothing clipped at the card edge.
-    - Two rows, each: exactly ten small square cells in one row — count them, exactly 10 cells, nine dark grey and one white, the white one at position 9 of 10 — plus a thin vertical tick directly above the white cell. The row labels are "Specificity 6.4" and "Constraint fit 7.8" with no other words anywhere on these two rows.
+    - Directly under it, one horizontal proportion bar divided into four adjoining coloured segments of unequal widths (green, then the widest orange, then red, then mauve). The bar carries NO text inside any segment — a pure colour proportion bar, clean edges, no labels, no numbers on it.
+    - Immediately below the bar, a legend as a tidy two-column by two-row grid, four entries total, each entry = one small rounded colour swatch matching its bar segment, then its complete label, then its percentage. The four entries read exactly: "ready 31%", "needs-revision 52%", "wrong-asset-type 11%", "provider-mismatch 6%". Every label is written out IN FULL, on one line, completely inside the card with clear margin at the card edge — no abbreviation, no ellipsis, no clipping. The legend is given enough column width that even the longest entry, "provider-mismatch 6%", sits with its label and its percentage together on the SAME single line — no entry ever wraps onto a second line, no percentage ever drops to its own line.
+    - Two rows, each: exactly ten small square cells in one row — count the cells: exactly 10, no eleventh cell, no trailing run of extra grey cells after the marked one — nine dark grey cells and one white cell, the white one at position 9 of 10, plus a thin vertical tick directly above the white cell. The row labels are "Specificity 6.4" and "Constraint fit 7.8" with no other words on these two rows.
     - One short reason line: "Usage says dark bg; prompt omits it".
     - A row of small rounded provenance chips: "house:palette", "project:voice", "house:construction".
-    - Buttons stacked at the bottom of the card: one blue primary "Revise with feedback", a secondary "Change type…", and a plain text link "Generate anyway".
+    - Buttons stacked at the bottom of the card: one brass #C9A227 primary "Revise with feedback" with a near-black #0A0A0B label, a secondary tactile dark button "Change type…", and a plain muted text link "Generate anyway".
 
-    Document-like, readable, calm; semantic colour only on the emphatic text described above. On screen, only the exact strings quoted above appear — no other words.
+    Calm, readable, semantic colour only as described above. On screen, only the exact strings quoted above appear — no other words.
   negative: >
     garbled text, lorem ipsum, watermark, mobile frame, browser chrome, Windows UI,
-    perspective tilt, synthesizer/audio-hardware look, CAD tool, manuscript editor,
-    chat bubbles, dark mode, pie chart, gauge dial, emoji icons, long paragraphs of code,
-    ellipsis lines of dots, stray caption text, cells beyond ten per row, clipped text
+    perspective tilt, synthesizer, audio hardware, rack unit, knobs, screws, brushed metal, VU meter,
+    CAD tool, manuscript editor, chat bubbles, pie chart, gauge dial, emoji icons, long paragraphs of code,
+    ellipsis lines of dots, stray caption text, eleven or more cells in a strip, fewer than ten cells in a strip,
+    clipped text, truncated labels, abbreviated labels, shortened verdict names, ellipsis inside a label,
+    text inside the narrow bar segments, numbers printed on the proportion bar,
+    legend entries running past the card edge, overlapping legend text,
+    a legend label wrapping onto a second line, a percentage sitting on its own line below its label,
+    flat design, plain white background, light mode, generic macOS default styling, borderless flat cards
   style: "UI design screen comp, straight-on screenshot framing, no perspective, no camera tilt, crisp pixel-sharp interface"
 output:
   formats:
@@ -44,11 +50,16 @@ eval:
       description: "reads as a media-generation request/review/grading tool, specifically a pre-flight review of an AI-drafted prompt file with a judge verdict on whether it is suitable to generate"
     follows_spec:
       weight: 0.35
-      description: "shows (1) a YAML prompt as a diff with Accept / Accept partial / Reject; (2) a Suitability card with a four-segment probability bar (ready / needs-revision / wrong-type / mismatch), not only the winner; (3) 10-cell distribution strips for specificity and constraint fit; (4) provenance chips and a 'Generate anyway' override path"
+      description: "shows (1) a YAML prompt as a diff with Accept / Accept partial / Reject; (2) a Suitability card with a four-segment proportion bar PLUS a separate legend spelling out all four verdicts in full — ready, needs-revision, wrong-asset-type, provider-mismatch — each with its percentage, none abbreviated, none wrapped onto a second line; (3) 10-cell distribution strips for specificity and constraint fit — exactly ten cells each; (4) provenance chips and a 'Generate anyway' override path; (5) the Darkroom dark treatment throughout — canvas #0A0A0B, elevated #1C1C1F card, brass #C9A227 primary button, recessed diff well — with visible layered drop shadows and inner top-edge highlights on the card"
     macos_native:
       weight: 0.25
-      description: "reads as a native macOS 14 light-appearance document window with source-list sidebar, SF type and system buttons"
+      description: "reads as a native macOS 14 dark-appearance document window with dark-glass source-list sidebar, SF type and system buttons restyled dark"
   reject_if:
     - depicts a different product category (chat app, code IDE only, CAD tool, manuscript editor, audio hardware, web page)
-    - primary labels (Suitability, Needs revision, the four outcome labels) are unreadable or garbled
-tags: [screen-comp, macos, media-workbench, v2]
+    - primary labels (Suitability, Needs revision) are unreadable or garbled
+    - any of the four legend verdict labels is abbreviated, truncated, cut off at the card edge, or missing its percentage
+    - renders in light appearance
+    - flat, shadowless panels — the Suitability card has no drop shadow or top-edge highlight
+    - any distribution strip has more or fewer than ten cells
+    - a legend label wraps onto a second line or its percentage sits on a separate line
+tags: [screen-comp, macos, media-workbench, v2, darkroom]

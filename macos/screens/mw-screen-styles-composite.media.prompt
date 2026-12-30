@@ -1,4 +1,4 @@
-# Media Workbench v2 — screen comp S1 (⌘E): Effective composite with per-row provenance (conventional, macOS light appearance)
+# Media Workbench v2 — screen comp S1 (⌘E): Effective composite with per-row provenance (Darkroom treatment, per docs/design/darkroom-tokens.md)
 schema: "0.4"
 id: mw-screen-styles-composite
 type: image
@@ -7,14 +7,14 @@ model: gemini-3.1-flash-image
 quality: high
 prompt:
   text: |
-    A straight-on screenshot of a macOS 14 Sonoma app window, light system appearance, SF Pro type, traffic lights, unified toolbar titled "Styles" with a segmented control "Edit | Effective" where "Effective" is selected. The app is a media-generation workbench; this view shows the merged house style for one prompt and which layer won each rule.
+    A straight-on screenshot of a macOS 14 app window in a dark "darkroom" appearance: near-black warm-neutral canvas #0A0A0B behind everything, panels #141415, elevated surfaces #1C1C1F, primary text warm white #E8E6E3, secondary text muted grey #8A8785, hairline borders rgba(255,255,255,0.08), and a single warm brass accent #C9A227 used only for selection, focus and the primary action. SF Pro type, traffic lights, dark glass unified toolbar titled "Styles" with a dark segmented control "Edit | Effective" where "Effective" is selected. Depth: the popover floats on a layered drop shadow with an inner top-edge highlight; table rows sit on hairline rules; section captions are small muted letter-spaced labels. The app is a media-generation workbench; this view shows the merged house style for one prompt and which layer won each rule.
 
-    Far left: the translucent source-list sidebar: "Requests 3", "Library", "Runs 2", "Styles" (selected), divider, "Settings".
+    Far left: the translucent dark-glass source-list sidebar: "Requests 3", "Library", "Runs 2", "Styles" (selected — subtle brass-tinted row with a 2pt brass left edge), divider, "Settings".
 
     Next: the narrow "Layers" pane with four stacked rows, each with a small coloured dot: "House" (grey), "Project · codefre.sh" (blue), "Collection · landing" (purple), "Prompt · pricing-hero" (orange).
 
-    Main area: a header row with a pop-up "Sample: pricing-hero", a small green chip "evalonomi · checksum match", and a muted "sha 3f9a1c".
-    Below, a clean table with columns "Rule", "Value", "Layer", "Trail". Each Layer cell is a small rounded tag in that layer's colour. Rows:
+    Main area: a header row with a dark pop-up "Sample: pricing-hero", a small green chip "evalonomi · checksum match", and a muted "sha 3f9a1c".
+    Below, a clean table on the panel with hairline row rules, columns "Rule", "Value", "Layer", "Trail". Each Layer cell is a small rounded tag in that layer's colour (dark tag fill, light text). Rows:
     - "palette.accent" · "#FF6B4A" with a coral swatch · tag "Project" · trail "House #C9A227 → Project".
     - "type.headline" · "SF Pro Display Semibold" · tag "House" · trail "—".
     - "voice.tone" · "plain, confident" · tag "Project" · trail "House → Project".
@@ -22,13 +22,14 @@ prompt:
     - "rubric.legibility" · "0.20 required" · tag "House" · trail "—".
     - "rubric.brand-voice" · "0.15 amend" · tag "Project" · trail "House → Project".
     - "rubric.photoreal" · value struck through "suppressed" · tag "Prompt" · trail "House → Prompt".
-    One row is selected with a light blue highlight, and a small popover beside it shows a vertical trail of three layer tags with arrows.
+    One row is selected with a subtle brass-tinted highlight and a 2pt brass left edge, and a small elevated dark popover beside it shows a vertical trail of three layer tags with arrows, floating on a layered shadow.
 
-    Calm, dense, readable table; left-aligned. Short legible labels and numbers only.
+    Calm, dense, readable table on the dark field; left-aligned. Short legible labels and numbers only.
   negative: >
     garbled text, lorem ipsum, watermark, mobile frame, browser chrome, Windows UI,
-    perspective tilt, synthesizer/audio-hardware look, CAD tool, manuscript editor,
-    dark mode, spreadsheet app, git diff tool, emoji icons, code editor
+    perspective tilt, synthesizer, audio hardware, rack unit, knobs, screws, brushed metal, VU meter,
+    CAD tool, manuscript editor, spreadsheet app, git diff tool, emoji icons, code editor,
+    flat design, plain white background, light mode, generic macOS default styling, borderless flat cards
   style: "UI design screen comp, straight-on screenshot framing, no perspective, no camera tilt, crisp pixel-sharp interface"
 output:
   formats:
@@ -46,11 +47,13 @@ eval:
       description: "reads as a media-generation request/review/grading tool, specifically the resolved (effective) brand style for one prompt, showing which style layer won each rule"
     follows_spec:
       weight: 0.35
-      description: "shows (1) a composite table of style rules (palette, type, voice, construction, rubric); (2) a winning-layer tag on every row, colour-matched to the layer stack; (3) an override trail per row such as House → Project; (4) a suppressed rubric row and a checksum/source indicator"
+      description: "shows (1) a composite table of style rules (palette, type, voice, construction, rubric); (2) a winning-layer tag on every row, colour-matched to the layer stack; (3) an override trail per row such as House → Project; (4) a suppressed rubric row and a checksum/source indicator; (5) the Darkroom dark treatment — canvas #0A0A0B, panels #141415, brass-tinted selection — with visible layered drop shadows on the popover and hairline table rules"
     macos_native:
       weight: 0.25
-      description: "reads as a native macOS 14 light-appearance window with source list, table, segmented control and popover"
+      description: "reads as a native macOS 14 dark-appearance window with dark-glass source list, table, segmented control and popover"
   reject_if:
     - depicts a different product category (spreadsheet, git client, CAD tool, manuscript editor, audio hardware, web page)
     - primary labels (Rule, Layer, row names, layer tags) are unreadable or garbled
-tags: [screen-comp, macos, media-workbench, v2]
+    - renders in light appearance
+    - flat, shadowless panels — the popover shows no drop shadow
+tags: [screen-comp, macos, media-workbench, v2, darkroom]

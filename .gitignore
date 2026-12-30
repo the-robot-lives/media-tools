@@ -1,3 +1,4 @@
+.tmp/
 # Rust build artifacts
 .worktrees/
 /target

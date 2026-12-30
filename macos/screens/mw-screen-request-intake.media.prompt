@@ -1,4 +1,4 @@
-# Media Workbench v2 — screen comp R1: Request intake sheet over Library (conventional, macOS light appearance)
+# Media Workbench v2 — screen comp R1: Request intake sheet over Library (Darkroom treatment, per docs/design/darkroom-tokens.md)
 schema: "0.4"
 id: mw-screen-request-intake
 type: image
@@ -7,25 +7,26 @@ model: gemini-3.1-flash-image
 quality: high
 prompt:
   text: |
-    A straight-on screenshot of a macOS 14 Sonoma desktop app window, light system appearance, SF Pro type, traffic-light buttons top left, unified toolbar. The app is a media-generation workbench: people describe an image or asset they need, the app drafts a prompt and generates it.
+    A straight-on screenshot of a macOS 14 app window in a dark "darkroom" appearance: near-black warm-neutral canvas #0A0A0B behind everything, panels #141415, elevated surfaces #1C1C1F, primary text warm white #E8E6E3, secondary text muted grey #8A8785, hairline borders rgba(255,255,255,0.08), and a single warm brass accent #C9A227 used only for selection, focus and the primary action — no blue, no teal chrome. SF Pro type, traffic-light buttons top left, dark glass unified toolbar. Depth everywhere: the sheet and raised cards float on layered drop shadows (a tight 2px contact shadow plus a soft 16px ambient shadow) with a faint 1px lighter highlight inside their top edge and a hairline border; recessed fields sit in inner-shadowed wells; section captions are small muted letter-spaced labels. The app is a media-generation workbench: people describe an image or asset they need, the app drafts a prompt and generates it.
 
-    Left: a translucent source-list sidebar with SF Symbols and these rows: "Requests 3", "Library" (selected), "Runs" with a small blue dot and "2", "Styles", a thin divider, "Settings". Behind the sheet, the Library list shows prompt files with small status dots: "pricing-hero", "og-card", "changelog-banner", "onboarding-spot".
+    Left: a translucent dark-glass source-list sidebar (vibrancy over the canvas, #141415 at ~70% opacity with blur) with SF Symbols and these rows: "Requests 3", "Library" (selected — a subtle brass-tinted row with a 2pt brass left edge), "Runs" with a small dot and "2", "Styles", a thin divider, "Settings". Behind the sheet, the Library list on the dark canvas shows prompt files with small status dots: "pricing-hero", "og-card", "changelog-banner", "onboarding-spot".
 
-    Centre: a standard macOS sheet slides down from the toolbar, titled "New Request", the window behind slightly dimmed. A plain form, not a chat window. Labels sit above fields:
+    Centre: an elevated #1C1C1F macOS sheet slides down from the toolbar, titled "New Request", the window behind dimmed deeper into the canvas, the sheet floating on a deep layered shadow with a hairline edge and inner top highlight. A plain form, not a chat window. Labels sit above fields as small muted letter-spaced captions; each field is a recessed #101012 well with a hairline border:
     - "Intent": a one-line text field reading "Hero image for the pricing page".
-    - "Type": a pop-up button reading "Image". Beside it an open menu grouped by modality: "Image", "SVG", "Video", "Music", and one greyed-out row "Diagram" with a small caption "graphviz missing".
+    - "Type": a dark pop-up button reading "Image". Beside it an open dark menu grouped by modality: "Image", "SVG", "Video", "Music", and one greyed-out row "Diagram" with a small caption "graphviz missing".
     - "Usage": a text field reading "pricing hero, 16:10, dark bg".
-    - "Style": two small rounded chips "House" and "codefre.sh".
-    - "References": a drop zone holding two small image thumbnails.
-    - "Quality": a segmented control "Draft | Standard | High" with "High" selected.
-    - A quiet info row with a small clock-arrow icon: "3 past wins for image/hero".
-    Bottom right of the sheet: a secondary "Cancel" button and one blue default button "Draft prompt" with a "⌘↩" hint.
+    - "Style": two small rounded dark chips "House" and "codefre.sh".
+    - "References": a recessed drop zone holding two small image thumbnails.
+    - "Quality": a dark segmented control "Draft | Standard | High" with "High" selected.
+    - A quiet info row in muted grey with a small clock-arrow icon: "3 past wins for image/hero".
+    Bottom right of the sheet: a secondary tactile dark button "Cancel" and the one primary button "Draft prompt" filled brass #C9A227 with a near-black #0A0A0B label and a "⌘↩" hint.
 
     Calm, native, generous spacing, one primary action. Short legible labels only.
   negative: >
     garbled text, lorem ipsum, watermark, mobile frame, browser chrome, Windows UI,
-    perspective tilt, synthesizer/audio-hardware look, CAD tool, manuscript editor,
-    chat bubbles, chat window, dark mode, gradient hero, emoji icons, photorealistic human
+    perspective tilt, synthesizer, audio hardware, rack unit, knobs, screws, brushed metal, VU meter,
+    CAD tool, manuscript editor, chat bubbles, chat window, flat design, plain white background,
+    light mode, generic macOS default styling, borderless flat cards, gradient hero, emoji icons, photorealistic human
   style: "UI design screen comp, straight-on screenshot framing, no perspective, no camera tilt, crisp pixel-sharp interface"
 output:
   formats:
@@ -43,11 +44,13 @@ eval:
       description: "reads as a media-generation request/review/grading tool, specifically a form where a user describes a needed asset (intent, type, usage) and asks the app to draft a prompt"
     follows_spec:
       weight: 0.35
-      description: "shows (1) a macOS sheet form with Intent / Type / Usage / Style fields, not a chat; (2) a type picker with one greyed-out capability-disabled type; (3) one primary 'Draft prompt' button; (4) the source-list sidebar with Requests / Library / Runs / Styles / Settings"
+      description: "shows (1) a macOS sheet form with Intent / Type / Usage / Style fields, not a chat; (2) a type picker with one greyed-out capability-disabled type; (3) one primary 'Draft prompt' button, brass #C9A227 with near-black label; (4) the source-list sidebar with Requests / Library / Runs / Styles / Settings; (5) the whole screen in the Darkroom dark treatment — canvas #0A0A0B, panels #141415, sheet #1C1C1F — with visible layered drop shadows and inner top-edge highlights on the sheet"
     macos_native:
       weight: 0.25
-      description: "reads as a native macOS 14 light-appearance window: traffic lights, sheet presentation, source list, SF type, system controls"
+      description: "reads as a native macOS 14 window in dark appearance: traffic lights, sheet presentation, dark-glass source list, SF type, system controls restyled dark"
   reject_if:
     - depicts a different product category (chat app, CAD tool, manuscript editor, audio hardware, web page)
     - primary labels (Intent, Type, Draft prompt) are unreadable or garbled
-tags: [screen-comp, macos, media-workbench, v2]
+    - renders in light appearance or on a plain white background
+    - flat, shadowless panels — the sheet and cards show no drop shadows or top-edge highlights
+tags: [screen-comp, macos, media-workbench, v2, darkroom]
